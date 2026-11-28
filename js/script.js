@@ -5,7 +5,7 @@
    Change ORDER_EMAIL below when your contact email changes.
    ========================================================================== */
 
-const ORDER_EMAIL = 'orders@roselilydesigns.com';
+const ORDER_EMAIL = 'rrr_rosie@yahoo.ca';
 
 /* ---------- Toast Helper ---------- */
 const toastEl = document.getElementById('toast');

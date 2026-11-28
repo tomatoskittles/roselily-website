@@ -11,14 +11,33 @@ const ORDER_EMAIL = 'rrr_rosie@yahoo.ca';
 const toastEl = document.getElementById('toast');
 let toastTimer = null;
 
-function showToast(message) {
+function showToast(message, duration = 2600) {
   toastEl.textContent = message;
   toastEl.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toastEl.classList.remove('show');
-  }, 2600);
+  }, duration);
 }
+
+/* ---------- Enhance mailto: Links for Desktop Webmail Users ---------- */
+const DEFAULT_SUBJECT = encodeURIComponent('Inquiry - Roselily Designs Inc.');
+
+document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
+  if (!link.getAttribute('href').includes('subject=')) {
+    const sep = link.getAttribute('href').includes('?') ? '&' : '?';
+    link.setAttribute('href', `${link.getAttribute('href')}${sep}subject=${DEFAULT_SUBJECT}`);
+  }
+
+  link.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(ORDER_EMAIL);
+      showToast(`Email copied (${ORDER_EMAIL}) - paste into your email if no app opened`, 4500);
+    } catch {
+      showToast(`Email us at: ${ORDER_EMAIL}`, 4500);
+    }
+  });
+});
 
 /* ---------- Copy Email Button in Footer ---------- */
 const copyEmailBtn = document.getElementById('copyEmailBtn');

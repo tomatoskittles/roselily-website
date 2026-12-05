@@ -1781,6 +1781,10 @@ button {
     display: inline-flex;
   }
 
+  .bag-button {
+    margin-left: auto;
+  }
+
   .shop-layout {
     grid-template-columns: 1fr;
   }
@@ -1818,18 +1822,55 @@ button {
   }
 
   .header-main {
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
 
-  .header-search {
-    order: 3;
-    max-width: none;
-    flex-basis: 100%;
+  .brand-link {
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-tagline {
+    display: none;
   }
 
   .bag-button {
-    margin-left: auto;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bag-button span {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
   }
 
   .shop-banner {
